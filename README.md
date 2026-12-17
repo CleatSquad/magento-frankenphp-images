@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://hub.docker.com/r/mohelmrabet/magento-frankenphp"><img src="https://img.shields.io/docker/pulls/mohelmrabet/magento-frankenphp.svg?logo=docker" alt="Docker Pulls" /></a>
   <img src="https://img.shields.io/badge/magento-2.4.x-orange.svg?logo=magento" alt="Magento 2.4.x" />
-  <img src="https://img.shields.io/badge/php-8.2%20|%208.3%20|%208.4%20|%208.5-blue.svg?logo=php" alt="PHP Versions" />
+  <img src="https://img.shields.io/badge/php-8.2%20|%208.3%20|%208.4%20|%208.5%20|%208.6-blue.svg?logo=php" alt="PHP Versions" />
   <img src="https://img.shields.io/badge/frankenphp-1.13-purple.svg" alt="FrankenPHP 1.13" />
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License MIT" /></a>
 </p>
@@ -26,6 +26,8 @@
 
 | Tag | PHP | Type | Description |
 |-----|-----|------|-------------|
+| `php8.6-fp1.14.2-base` | 8.6 | Base | Production ready |
+| `php8.6-fp1.14.2-dev` | 8.6 | Dev | With Xdebug |
 | `php8.5-fp1.14.2-base` | 8.5 | Base | Production ready |
 | `php8.5-fp1.14.2-dev` | 8.5 | Dev | With Xdebug |
 | `php8.4-fp1.14.2-base` | 8.4 | Base | Production ready |
@@ -72,7 +74,7 @@ RUN bin/magento setup:static-content:deploy -f
 ## Features
 
 ### Base Image
-- ✅ PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 (17 Dec 2026 PHP security releases)
+- ✅ PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 (17 Dec 2026 PHP security releases)
 - ✅ FrankenPHP 1.14.2
 - ✅ All Magento PHP extensions
 - ✅ Composer 2

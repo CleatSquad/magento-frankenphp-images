@@ -6,6 +6,8 @@ This guide explains how to use the Magento FrankenPHP Docker images.
 
 | Tag | PHP | Type | Description |
 |-----|-----|------|-------------|
+| `php8.6-fp1.14.2-base` | 8.6 | Base | Production ready |
+| `php8.6-fp1.14.2-dev` | 8.6 | Dev | With Xdebug |
 | `php8.5-fp1.14.2-base` | 8.5 | Base | Production ready |
 | `php8.5-fp1.14.2-dev` | 8.5 | Dev | With Xdebug |
 | `php8.4-fp1.14.2-base` | 8.4 | Base | Production ready |
@@ -52,7 +54,7 @@ RUN bin/magento setup:static-content:deploy -f
 ## Features
 
 ### Base Image
-- ✅ PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 (17 Dec 2026 PHP security releases)
+- ✅ PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 (17 Dec 2026 PHP security releases)
 - ✅ FrankenPHP 1.14.2
 - ✅ All Magento PHP extensions
 - ✅ Composer 2
