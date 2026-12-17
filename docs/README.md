@@ -24,6 +24,8 @@ Welcome to the Magento FrankenPHP Images documentation.
 - [Performance optimizations explained](performance.md)
 - [Security best practices](performance.md#security-headers)
 - [Monitoring and health checks](performance.md#monitoring-performance)
+- [Set a container memory limit](configuration.md#set-a-container-memory-limit)
+- [FrankenPHP behaviour changes (400/408 on incomplete bodies)](configuration.md#frankenphp-behaviour-changes)
 
 ## 📖 Main README
 
