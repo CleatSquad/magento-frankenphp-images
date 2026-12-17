@@ -12,8 +12,9 @@ ARG FRANKENPHP_VERSION=1.14.2
 # PHP 8.6: no stable PECL release builds yet (checked Dec 2026: redis 6.3.0
 # and apcu 5.1.28 fail to compile, xdebug 3.5 refuses PHP >= 8.6), so 8.6
 # pins the first versions that do. Move them to stable releases when out.
+# apcu: the "Release 5.1.29" commit (pecl rejects master's 5.1.29-dev).
 ARG PHP86_REDIS=redis-6.4.0RC3
-ARG PHP86_APCU=krakjoe/apcu@5f76aa6322da038885e4eeb2b59f9708a4266206
+ARG PHP86_APCU=krakjoe/apcu@66300e28647c16fef7672a5add532f4262b23a75
 ARG PHP86_XDEBUG=xdebug-3.6.0alpha1
 
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION} AS base
