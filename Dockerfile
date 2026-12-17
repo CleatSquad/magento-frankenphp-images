@@ -37,8 +37,25 @@ RUN apt-get update && \
 
 # Note: gettext-base provides envsubst used in entrypoint scripts for Xdebug config
 
+# PHP 8.6 images no longer bundle PEAR/pecl, and install-php-extensions'
+# own PEAR bootstrap (from pear.php.net) installs nothing there, so the PECL
+# modules (redis, apcu, xdebug) fail with "pecl: not found". Install PEAR
+# from the official pear/pearweb_phars repo, pinned, when it is missing.
+ARG PEAR_PHAR_COMMIT=72aa5f771f56aaf826641b21159453f993e44450
+ARG PEAR_PHAR_SHA256=a71349da29f1a6e3f0792695b167e582375a93c70c0e9d35e7c4675697c5f039
+
 # Install PHP extensions in one step
 RUN set -eux; \
+    if ! command -v pecl >/dev/null; then \
+      curl -fsSL -o /tmp/install-pear-nozlib.phar \
+        "https://raw.githubusercontent.com/pear/pearweb_phars/${PEAR_PHAR_COMMIT}/install-pear-nozlib.phar"; \
+      echo "${PEAR_PHAR_SHA256}  /tmp/install-pear-nozlib.phar" > /tmp/pear.sha256; \
+      sha256sum -c /tmp/pear.sha256; \
+      php -n -dshort_open_tag=0 -dopen_basedir= -derror_reporting=1803 -dmemory_limit=-1 \
+        /tmp/install-pear-nozlib.phar -d "$(php-config --prefix)/lib/php" -b "$(php-config --prefix)/bin"; \
+      rm -f /tmp/install-pear-nozlib.phar /tmp/pear.sha256; \
+      command -v pecl; \
+    fi; \
     install-php-extensions \
       bcmath \
       gd \
