@@ -9,6 +9,13 @@
 ARG PHP_VERSION=8.4
 ARG FRANKENPHP_VERSION=1.14.2
 
+# PHP 8.6: no stable PECL release builds yet (checked Dec 2026: redis 6.3.0
+# and apcu 5.1.28 fail to compile, xdebug 3.5 refuses PHP >= 8.6), so 8.6
+# pins the first versions that do. Move them to stable releases when out.
+ARG PHP86_REDIS=redis-6.4.0RC3
+ARG PHP86_APCU=krakjoe/apcu@5f76aa6322da038885e4eeb2b59f9708a4266206
+ARG PHP86_XDEBUG=xdebug-3.6.0alpha1
+
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION} AS base
 LABEL maintainer="Mohamed El Mrabet <contact@cleatsquad.dev>"
 
@@ -44,8 +51,14 @@ RUN apt-get update && \
 ARG PEAR_PHAR_COMMIT=72aa5f771f56aaf826641b21159453f993e44450
 ARG PEAR_PHAR_SHA256=a71349da29f1a6e3f0792695b167e582375a93c70c0e9d35e7c4675697c5f039
 
+ARG PHP86_REDIS
+ARG PHP86_APCU
 # Install PHP extensions in one step
 RUN set -eux; \
+    case "$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')" in \
+      8.6) pecl_modules="${PHP86_REDIS} ${PHP86_APCU}" ;; \
+      *) pecl_modules="redis apcu" ;; \
+    esac; \
     if ! command -v pecl >/dev/null; then \
       curl -fsSL -o /tmp/install-pear-nozlib.phar \
         "https://raw.githubusercontent.com/pear/pearweb_phars/${PEAR_PHAR_COMMIT}/install-pear-nozlib.phar"; \
@@ -69,8 +82,7 @@ RUN set -eux; \
       sockets \
       ftp \
       sodium \
-      redis \
-      apcu \
+      ${pecl_modules} \
     && true
 
 # Copy composer from official image
@@ -128,7 +140,12 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
 # Copy PHP dev configuration from common
 COPY common/conf/disable-opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
 
-RUN install-php-extensions xdebug
+ARG PHP86_XDEBUG
+RUN set -eux; \
+    case "$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')" in \
+      8.6) install-php-extensions "${PHP86_XDEBUG}" ;; \
+      *) install-php-extensions xdebug ;; \
+    esac
 
 RUN curl -L -o /usr/local/bin/mhsendmail \
     https://github.com/mailhog/mhsendmail/releases/download/v0.2.0/mhsendmail_linux_amd64 \

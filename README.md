@@ -26,8 +26,8 @@
 
 | Tag | PHP | Type | Description |
 |-----|-----|------|-------------|
-| `php8.6-fp1.14.2-base` | 8.6 | Base | Production ready |
-| `php8.6-fp1.14.2-dev` | 8.6 | Dev | With Xdebug |
+| `php8.6-fp1.14.2-base` | 8.6 | Base | Preview: redis, APCu and Xdebug are pre-release builds |
+| `php8.6-fp1.14.2-dev` | 8.6 | Dev | Preview, with Xdebug 3.6 alpha |
 | `php8.5-fp1.14.2-base` | 8.5 | Base | Production ready |
 | `php8.5-fp1.14.2-dev` | 8.5 | Dev | With Xdebug |
 | `php8.4-fp1.14.2-base` | 8.4 | Base | Production ready |
