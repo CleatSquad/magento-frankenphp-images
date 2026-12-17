@@ -128,6 +128,15 @@
     }
     respond @sensitiveFiles 403
 
+    # Never serve hidden files or directories (.env, .git/, .DS_Store...),
+    # except /.well-known/ (ACME, security.txt, Apple Pay...).
+    # Caddy's regexp engine (RE2) has no lookahead, hence the "not path".
+    @hiddenFiles {
+        path_regexp hidden /\.
+        not path /.well-known/*
+    }
+    respond @hiddenFiles 403
+
     header ?Permissions-Policy "browsing-topics=()"
     php_server
 
